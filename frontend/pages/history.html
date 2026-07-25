@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger — History</title>
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="../assets/logo.svg" alt="" class="brand-mark">
+    <span class="brand-name">Ledger</span>
+  </div>
+  <nav class="topnav">
+    <a href="../index.html" class="topnav-link">Calculator</a>
+    <a href="history.html" class="topnav-link is-active">History</a>
+  </nav>
+  <button id="theme-toggle" class="btn btn-ghost" type="button" aria-haspopup="true" aria-expanded="false">
+    <span class="swatch-dot" id="swatch-preview"></span>
+    Theme
+  </button>
+</header>
+
+<main class="layout" style="grid-template-columns: 1fr;">
+  <section class="panel">
+    <h1 style="font-family: var(--font-display); font-size: 26px; margin: 0 0 6px;">Calculation history</h1>
+    <p class="subhead">Your last 50 calculations, stored locally in this browser.</p>
+
+    <div id="history-empty" class="subhead" hidden>No calculations yet — go run the numbers on the Calculator page.</div>
+
+    <table id="history-table" style="width: 100%; border-collapse: collapse; font-size: 14px;">
+      <thead>
+        <tr style="text-align: left; border-bottom: 1px solid var(--line);">
+          <th style="padding: 10px 8px; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em;">When</th>
+          <th style="padding: 10px 8px; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em;">Original</th>
+          <th style="padding: 10px 8px; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em;">Discount</th>
+          <th style="padding: 10px 8px; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em;">Saved</th>
+          <th style="padding: 10px 8px; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em;">Final</th>
+        </tr>
+      </thead>
+      <tbody id="history-list"></tbody>
+    </table>
+
+    <button class="btn btn-ghost" id="clear-history" type="button" style="margin-top: 20px;">Clear history</button>
+  </section>
+</main>
+
+<div class="drawer-overlay" id="drawer-overlay" hidden></div>
+<aside class="drawer" id="theme-drawer" aria-labelledby="drawer-heading" hidden>
+  <div class="drawer-head">
+    <h2 id="drawer-heading">Customize theme</h2>
+    <button class="btn btn-icon" id="drawer-close" type="button" aria-label="Close theme panel">✕</button>
+  </div>
+  <p class="drawer-hint">Pick a preset or dial in your own colors.</p>
+  <div class="preset-grid" id="preset-grid"></div>
+  <div class="drawer-divider"></div>
+  <p class="drawer-hint">Custom colors</p>
+  <div class="color-fields" id="color-fields"></div>
+  <button class="btn btn-ghost btn-block" id="reset-theme" type="button">Reset to default</button>
+</aside>
+
+<script src="../script.js"></script>
+</body>
+</html>
