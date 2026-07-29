@@ -36,7 +36,7 @@
       <div class="field">
         <label for="price">Item price</label>
         <div class="input-prefix">
-          <span aria-hidden="true">$</span>
+          <span aria-hidden="true">RS.</span>
           <input type="number" id="price" name="price" inputmode="decimal" min="0" step="0.01" placeholder="0.00" required>
         </div>
       </div>
@@ -45,7 +45,7 @@
         <span class="field-label">Discount type</span>
         <div class="pill-group" role="radiogroup" aria-label="Discount type">
           <button type="button" class="pill is-active" data-type="PERCENT" role="radio" aria-checked="true">% Percent off</button>
-          <button type="button" class="pill" data-type="FLAT" role="radio" aria-checked="false">$ Flat amount off</button>
+          <button type="button" class="pill" data-type="FLAT" role="radio" aria-checked="false">RS. Flat amount off</button>
         </div>
       </div>
 
@@ -69,20 +69,20 @@
 
       <div class="receipt-line">
         <span>Original price</span>
-        <span class="mono" id="r-original">$0.00</span>
+        <span class="mono" id="r-original">RS.0.00</span>
       </div>
       <div class="receipt-line">
         <span id="r-discount-label">Discount (0%)</span>
-        <span class="mono" id="r-discount">−$0.00</span>
+        <span class="mono" id="r-discount">−RS.0.00</span>
       </div>
       <div class="receipt-divider"></div>
       <div class="receipt-line receipt-total">
         <span>You pay</span>
-        <span class="mono" id="r-final">$0.00</span>
+        <span class="mono" id="r-final">RS.0.00</span>
       </div>
 
       <div class="receipt-badge" id="r-badge" hidden>
-        <span id="r-badge-text">SAVED $0.00</span>
+        <span id="r-badge-text">SAVED RS.0.00</span>
       </div>
     </div>
     <div class="receipt-tear" aria-hidden="true"></div>
