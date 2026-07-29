@@ -1,114 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ledger — Discount Calculator</title>
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discount Calculator</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="brand">
-    <img src="assets/logo.svg" alt="" class="brand-mark">
-    <span class="brand-name">Ledger</span>
-  </div>
-  <nav class="topnav">
-    <a href="index.html" class="topnav-link is-active">Calculator</a>
-    <a href="pages/history.html" class="topnav-link">History</a>
-  </nav>
-  <button id="theme-toggle" class="btn btn-ghost" type="button" aria-haspopup="true" aria-expanded="false">
-    <span class="swatch-dot" id="swatch-preview"></span>
-    Theme
-  </button>
-</header>
+<div class="container">
+    <h2>Discount Calculator</h2>
 
-<main class="layout">
+    <label>Original Price ($)</label>
+    <input type="number" id="price" placeholder="Enter Price">
 
-  <section class="panel calc-panel" aria-labelledby="calc-heading">
-    <h1 id="calc-heading">Work out a discount</h1>
-    <p class="subhead">Enter a price, pick how the discount is applied, and the receipt updates as you go.</p>
+    <label>Discount (%)</label>
+    <input type="number" id="discount" placeholder="Enter Discount">
 
-    <form id="discount-form" novalidate>
-      <div class="field">
-        <label for="price">Item price</label>
-        <div class="input-prefix">
-          <span aria-hidden="true">$</span>
-          <input type="number" id="price" name="price" inputmode="decimal" min="0" step="0.01" placeholder="0.00" required>
-        </div>
-      </div>
+    <button onclick="calculate()">Calculate</button>
 
-      <div class="field">
-        <span class="field-label">Discount type</span>
-        <div class="pill-group" role="radiogroup" aria-label="Discount type">
-          <button type="button" class="pill is-active" data-type="PERCENT" role="radio" aria-checked="true">% Percent off</button>
-          <button type="button" class="pill" data-type="FLAT" role="radio" aria-checked="false">$ Flat amount off</button>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="discount-value" id="discount-value-label">Discount percent</label>
-        <div class="input-prefix" id="discount-value-wrap">
-          <span aria-hidden="true" id="discount-value-symbol">%</span>
-          <input type="number" id="discount-value" name="discountValue" inputmode="decimal" min="0" step="0.01" placeholder="0" required>
-        </div>
-      </div>
-
-      <button type="submit" class="btn btn-primary btn-block">Calculate</button>
-      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-    </form>
-  </section>
-
-  <aside class="receipt" aria-labelledby="receipt-heading">
-    <div class="receipt-body">
-      <h2 id="receipt-heading" class="receipt-title">Receipt</h2>
-      <p class="receipt-sub">Live preview</p>
-
-      <div class="receipt-line">
-        <span>Original price</span>
-        <span class="mono" id="r-original">$0.00</span>
-      </div>
-      <div class="receipt-line">
-        <span id="r-discount-label">Discount (0%)</span>
-        <span class="mono" id="r-discount">−$0.00</span>
-      </div>
-      <div class="receipt-divider"></div>
-      <div class="receipt-line receipt-total">
-        <span>You pay</span>
-        <span class="mono" id="r-final">$0.00</span>
-      </div>
-
-      <div class="receipt-badge" id="r-badge" hidden>
-        <span id="r-badge-text">SAVED $0.00</span>
-      </div>
-    </div>
-    <div class="receipt-tear" aria-hidden="true"></div>
-  </aside>
-
-</main>
-
-<div class="drawer-overlay" id="drawer-overlay" hidden></div>
-<aside class="drawer" id="theme-drawer" aria-labelledby="drawer-heading" hidden>
-  <div class="drawer-head">
-    <h2 id="drawer-heading">Customize theme</h2>
-    <button class="btn btn-icon" id="drawer-close" type="button" aria-label="Close theme panel">✕</button>
-  </div>
-
-  <p class="drawer-hint">Pick a preset or dial in your own colors.</p>
-
-  <div class="preset-grid" id="preset-grid"></div>
-
-  <div class="drawer-divider"></div>
-
-  <p class="drawer-hint">Custom colors</p>
-  <div class="color-fields" id="color-fields"></div>
-
-  <button class="btn btn-ghost btn-block" id="reset-theme" type="button">Reset to default</button>
-</aside>
+    <h3>Result</h3>
+    <p>Discount Amount: <span id="discountAmount">$0.00</span></p>
+    <p>Final Price: <span id="finalPrice">$0.00</span></p>
+</div>
 
 <script src="script.js"></script>
+
 </body>
 </html>
