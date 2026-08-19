@@ -1,55 +1,16 @@
-# Discount Calculator Dashboard
+# React + Vite
 
-A themeable discount calculator: static HTML/CSS/JS frontend + a Java
-(Spring Boot) backend that does the actual math.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-```
-frontend/          static site — open index.html or serve with Live Server
-  index.html
-  style.css
-  script.js
-  assets/
-  pages/
-    history.html
+Currently, two official plugins are available:
 
-backend/            Java / Spring Boot REST API
-  pom.xml
-  src/main/java/com/discountcalculator/
-    controllers/
-    routes/
-    models/
-    config/
-    middleware/
-    services/
-    utils/
-    DiscountCalculatorApplication.java
-  src/main/resources/
-    application.properties
-  README.md          <- full run instructions + Node->Java folder mapping
-```
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Quick start
+## React Compiler
 
-**1. Backend** (needs Java 17+ and Maven):
-```bash
-cd backend
-mvn spring-boot:run
-```
-Runs at `http://localhost:8080`.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-**2. Frontend**: open `frontend/index.html` directly in a browser, or serve
-it (e.g. VS Code "Live Server" on port 5500 — already whitelisted in CORS).
+## Expanding the ESLint configuration
 
-That's it — enter a price on the Calculator page, pick % or flat discount,
-and the receipt panel updates live from the Java backend. Click **Theme**
-in the top bar to switch presets or pick custom colors; **History** shows
-your last 50 calculations (stored in the browser).
-
-## Notes
-
-- The frontend calls `http://localhost:8080/api/discount/calculate` — edit
-  `API_BASE_URL` at the top of `frontend/script.js` if your backend runs
-  elsewhere.
-- See `backend/README.md` for the API contract and an explanation of how
-  the requested `server.js` / `package.json` / `.env` file names map onto
-  their Java equivalents.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
